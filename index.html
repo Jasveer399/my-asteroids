@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Snake Game</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Menu Screen -->
+      <div id="menuScreen" class="screen active">
+        <div class="menu-container">
+          <h1>🐍 Advanced Snake Game</h1>
+          <div class="menu-buttons">
+            <button id="classicModeBtn" class="menu-btn">Classic Mode</button>
+            <button id="levelModeBtn" class="menu-btn">Level Mode</button>
+            <button id="settingsBtn" class="menu-btn">Settings</button>
+          </div>
+          <div class="high-scores">
+            <h3>High Scores</h3>
+            <div id="highScoresList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="gameScreen" class="screen">
+        <div class="game-container">
+          <div class="hud">
+            <div class="score-info">
+              <span>Score: <span id="currentScore">0</span></span>
+              <span id="levelInfo">Classic Mode</span>
+              <span>Lives: <span id="lives">3</span></span>
+            </div>
+            <div class="controls">
+              <button id="pauseBtn">Pause</button>
+              <button id="backToMenuBtn">Menu</button>
+            </div>
+          </div>
+          <canvas id="gameCanvas" width="600" height="600"></canvas>
+          <div class="game-instructions">
+            <p>Use WASD or Arrow Keys to move</p>
+            <p id="levelDescription"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Screen -->
+      <div id="pauseScreen" class="screen overlay">
+        <div class="pause-container">
+          <h2>Game Paused</h2>
+          <div class="pause-buttons">
+            <button id="resumeBtn" class="menu-btn">Resume</button>
+            <button id="restartBtn" class="menu-btn">Restart</button>
+            <button id="mainMenuBtn" class="menu-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="gameOverScreen" class="screen overlay">
+        <div class="gameover-container">
+          <h2>Game Over!</h2>
+          <div class="final-stats">
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Level Reached: <span id="levelReached">1</span></p>
+            <p id="newHighScore" style="display: none">🎉 New High Score!</p>
+          </div>
+          <div class="gameover-buttons">
+            <button id="playAgainBtn" class="menu-btn">Play Again</button>
+            <button id="backToMenuFromGameOverBtn" class="menu-btn">
+              Main Menu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Screen -->
+      <div id="levelCompleteScreen" class="screen overlay">
+        <div class="level-complete-container">
+          <h2>Level Complete! 🎉</h2>
+          <div class="level-stats">
+            <p>Level: <span id="completedLevel">1</span></p>
+            <p>Score: <span id="levelScore">0</span></p>
+            <p>Bonus: <span id="levelBonus">0</span></p>
+          </div>
+          <button id="nextLevelBtn" class="menu-btn">Next Level</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
